@@ -76,3 +76,22 @@ ax.set_ylabel("зрителей в среднем за день")
 ax.set_title("Региональный этап Гран-при России собирает за день в 2–4 раза больше, чем этап ISU в Северной Америке", fontsize=11)
 fig.tight_layout(); fig.savefig("images/russia_vs_isu.png", dpi=150); plt.close(fig)
 print(p.round(1))
+
+# 5. Чемпионат России 2027: самое дешёвое предложение перепродажи по дням соревнований
+tk = pd.read_csv("data/tickets/prices.csv", parse_dates=["snapshot_date"]).dropna(subset=["price_rub"])
+low = tk.groupby(["event_day", "snapshot_date"]).price_rub.min()
+fig, ax = plt.subplots(figsize=(10, 4.8))
+for day, lab, c in [("2026-12-18", "пятница, 18 декабря", ORANGE), ("2026-12-19", "суббота, 19 декабря", GREEN), ("2026-12-20", "финальный день, 20 декабря", BLUE)]:
+    d = low[day]
+    ax.plot(d.index, d.values, marker="o", ms=5, lw=2, color=c, label=lab)
+    ax.annotate(f"{d.iloc[-1]:,.0f} ₽".replace(",", " "), (d.index[-1], d.iloc[-1]), xytext=(8, -3), textcoords="offset points", fontsize=9)
+ax.axhline(2500, color=GREY, ls="--", lw=1)
+ax.text(tk.snapshot_date.min(), 2560, "самый дорогой официальный билет на финальный день, 2 500 ₽", fontsize=8, va="bottom", color="#555")
+f = low["2026-12-20"]
+rub = lambda v: f"{v:,.0f}".replace(",", " ")
+ax.set_title(f"К концу турнира самый дешёвый билет перекупщиков на финальный день подешевел с {rub(f.iloc[0])} до {rub(f.iloc[-1])} ₽", fontsize=11)
+ax.xaxis.set_major_formatter(plt.matplotlib.dates.DateFormatter("%d.%m"))
+ax.set_xlim(right=tk.snapshot_date.max() + pd.Timedelta(days=2.5))
+ax.set_ylim(0, 9500); ax.set_ylabel("минимальная цена предложения, ₽"); ax.set_xlabel("дата снимка, 2026 год")
+ax.legend(frameon=False, fontsize=9, loc="upper right")
+fig.tight_layout(); fig.savefig("images/resale_curve.png", dpi=150); plt.close(fig)
