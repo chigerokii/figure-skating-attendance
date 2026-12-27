@@ -63,12 +63,26 @@
 
 Официальные цены — по [МГОРСК.ру](https://mgorsk.ru/text/sport/2026/11/09/76753473/), перепродажа — первый снимок
 трекера ([`data/tickets/prices.csv`](data/tickets/prices.csv)). Билет на пятницу у перекупщика стоит в 9 раз дороже
-самого дорогого официального, на финал — в 3,4 раза. Это признак того, что официальная цена заметно ниже того,
-что зрители готовы платить, и разницу забирают перекупщики.
+самого дорогого официального, на финал — в 3,4 раза.
 
-**Сбор продолжается.** [`track-tickets.yml`](.github/workflows/track-tickets.yml) раз в день до начала турнира сохраняет
-цены перепродажи по дням в [`data/tickets/`](data/tickets). Это одна загрузка в день с каждой страницы. После турнира
-здесь появится кривая: как наценка меняется по мере приближения старта и какие дни дешевеют.
+![Цены перепродажи по дням](images/resale_curve.png)
+
+**Чем ближе старт, тем дешевле перепродажа.** Самое дешёвое предложение на финальный день держалось на 8 500 ₽ до 7 декабря,
+11 декабря стоило 3 000 ₽, а с 16-го — 2 200 ₽, меньше самого дорогого официального билета (2 500 ₽).
+Пятница подешевела с 7 500 до 3 500 ₽ и осталась в 4,4 раза дороже верхней официальной цены.
+Суббота почти всё время стоила 7 500–8 500 ₽ и упала до 5 000 ₽ только 16 декабря, за три дня до проката.
+Наценка в 3–9 раз из первого снимка, выходит, показывала, сколько перекупщики просили за три недели до старта.
+
+Что здесь надо учитывать:
+
+- это цены предложений одного сайта; по каким ценам билеты купили и купили ли вообще, я не знаю;
+- предложений мало, и сектора в них менялись. Билет в одном и том же секторе B3 на финальный день
+  подешевел меньше: с 8 500 до 3 000 ₽;
+- четверг, 17 декабря, трекер не собирал.
+
+**Сбор закончен.** [`track-tickets.yml`](.github/workflows/track-tickets.yml) сохранял страницы перепродажи раз в день
+с 26 ноября по 21 декабря 2026 года. Снимков 23: за 1, 10 и 14 декабря их нет, а 21 декабря, после турнира,
+цен на страницах уже не было. Всё собранное лежит в [`data/tickets/`](data/tickets).
 
 ## Структура
 
@@ -76,7 +90,7 @@
 data/events.csv          турниры: вместимость, дни/сессии, общая посещаемость, тип цифры, источник
 data/sessions.csv        посещаемость отдельных сессий
 data/russia_reports.csv  оценки заполняемости российских арен
-data/tickets/            ежедневные снимки цен перепродажи (собирает GitHub Actions)
+data/tickets/            снимки цен перепродажи за 26 ноября — 21 декабря 2026
 scripts/make_figures.py  все графики
 ```
 
@@ -91,5 +105,7 @@ python scripts/make_figures.py
 releases, organiser reports and news coverage: 24 events (1998–2026), 13 sessions and 6 arena fill estimates, each with a
 source link. Findings: weekday sessions sell far worse than weekends (Worlds 2023: 38% on Wednesday, sold out on Saturday);
 small arenas (3–4k seats) fill up while large ones (10–16k) are 20–80% full; US live attendance peaked in 2007–2010; Russian
-domestic Grand Prix stages now draw 2–4× more spectators per day than North American ISU events. A daily GitHub Actions job now tracks resale
-prices for the 2027 Russian Championships: resale currently runs at 3–9× the top official price.
+domestic Grand Prix stages now draw 2–4× more spectators per day than North American ISU events. A daily GitHub Actions job
+tracked resale prices for the 2027 Russian Championships from 26 November to 21 December 2026. Three weeks before the start,
+resellers asked 3–9× the top official price; by the final day the cheapest offer had dropped from 8,500 to 2,200 RUB,
+below the top official price of 2,500 RUB.
